@@ -91,6 +91,16 @@ run = '''
 if [ "$(uname -s)" = Darwin ]; then
   nvram StartupMute 2>/dev/null | grep -q '%01' || sudo nvram StartupMute=%01
   mise bootstrap packages apply --manager mas || exit $?
+  /usr/bin/osascript <<'APPLESCRIPT' || exit $?
+set appID to "com.abueammar.tinycast"
+if application id appID is not running then return
+tell application id appID to quit
+repeat 10 times
+  delay 1
+  if application id appID is not running then return
+end repeat
+error "Tinycast did not quit"
+APPLESCRIPT
   /bin/zsh -f "$DOTFILES_ROOT/tinycast/configure.zsh" || exit $?
   /usr/bin/open -g -a /Applications/Tinycast.app
 fi
