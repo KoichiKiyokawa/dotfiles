@@ -67,13 +67,39 @@ commands from the repository root.
 ./bin/mise --version
 ```
 
-### Vorssaint settings
+### Tinycast
 
-[Vorssaint Settings.plist](<Vorssaint Settings.plist>) is a tracked XML settings backup.
-`mise bootstrap` quits Vorssaint on macOS after installing apps, waits for it
-to exit, imports the settings, and launches it after a successful import.
-Bootstrap fails if Vorssaint does not quit within 10 seconds.
-To export the current settings, run `mise run vorssaint:export`.
+On macOS, `mise bootstrap` installs Tinycast, configures it to start at login, and
+applies [settings.json](tinycast/settings.json) and
+[custom-commands.json](tinycast/custom-commands.json).
+
+If Vorssaint is installed, disable its launch at login and quit it to free the
+shortcuts. On first launch, grant Tinycast Accessibility access for pasting and
+window actions.
+
+Tinycast watches the linked `~/.config/tinycast/settings.json`. To add a custom
+command, append a record with a new UUID to `custom-commands.json`. To edit one,
+keep its UUID. Set `isEnabled` to `false` to disable a command.
+
+Bootstrap quits Tinycast, applies the listed commands, and opens it again. It
+keeps commands created in the app.
+[Tinycast settings file documentation](https://tinycast.dev/docs/reference/backup/#settings-file)
+
+| Shortcut | Action |
+| --- | --- |
+| ⌥Space | Open Tinycast |
+| ⌃⌘E | Open the emoji picker |
+| ⌃⌘V | Open clipboard history |
+| ⌃⌥Return | Maximize the active window |
+| ⌃⌥← or ⌃⌥→ | Move the active window to the previous or next display |
+
+To prevent sleep, open Tinycast, type `awake`, and select **Keep Awake**.
+Enter `8h` for eight hours or `30m` or `30` for 30 minutes. Leave the field
+blank for eight hours. Enter `status` to check the remaining time or `0` to
+stop the timer.
+
+Tinycast switches to the ABC input source while the launcher is open and restores
+the previous input source when it closes.
 
 ### Battery charge limit
 

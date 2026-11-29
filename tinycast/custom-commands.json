@@ -1,0 +1,14 @@
+[
+  {
+    "id": "C385A8E5-BDF9-4073-A0AF-AF09DD0F3FF2",
+    "name": "Keep Awake",
+    "command": "/bin/zsh -f \"$HOME/dotfiles/tinycast/commands/keep-awake.zsh\" \"$@\"",
+    "arguments": [
+      {
+        "name": "8h・30m・status（0で終了）",
+        "isOptional": true
+      }
+    ],
+    "showsOutput": true
+  }
+]
