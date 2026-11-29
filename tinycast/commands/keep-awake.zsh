@@ -1,9 +1,5 @@
 #!/bin/zsh -f
 
-# @raycast.title Keep Awake
-# @raycast.mode fullOutput
-# @raycast.argument1 {"type":"text","placeholder":"8h・30m・status（0で終了）","optional":true}
-
 unsetopt BG_NICE
 
 duration=${1:-8h}

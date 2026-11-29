@@ -69,19 +69,19 @@ commands from the repository root.
 
 ### Tinycast
 
-On macOS, `mise bootstrap` installs Tinycast and links
-`~/.config/tinycast/settings.json` to [tinycast/settings.json](tinycast/settings.json).
+On macOS, `mise bootstrap` installs Tinycast, configures it to start at login, and
+applies [settings.json](tinycast/settings.json) and
+[custom-commands.json](tinycast/custom-commands.json).
 
-1. If Vorssaint is installed, disable its launch at login and quit it to free
-   the shortcuts.
-1. Open Tinycast and grant Accessibility access for pasting and window actions.
-1. In **Settings → General**, turn on **Launch at login**.
-1. In **Settings → Backup → Settings File**, turn on **Sync settings file**
-   and choose **Import**. Tinycast writes changes made in Settings to the linked
-   file. [Tinycast settings file documentation](https://tinycast.dev/docs/reference/backup/#settings-file)
-1. In **Settings → Commands → Custom Commands**, choose **Import Raycast Scripts**
-   and select `~/dotfiles/tinycast/commands`. Tinycast stores the command in its
-   local library. [Tinycast custom commands documentation](https://tinycast.dev/docs/launcher/commands/#custom-commands)
+If Vorssaint is installed, disable its launch at login and quit it to free the
+shortcuts. On first launch, grant Tinycast Accessibility access for pasting and
+window actions.
+
+Tinycast watches the linked `~/.config/tinycast/settings.json`. After editing
+`custom-commands.json`, run `mise run tinycast:configure`. The task adds or updates
+the managed commands in Tinycast's local preferences and restarts Tinycast if
+it was running and a preference changed.
+[Tinycast settings file documentation](https://tinycast.dev/docs/reference/backup/#settings-file)
 
 | Shortcut | Action |
 | --- | --- |

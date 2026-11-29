@@ -77,12 +77,26 @@ Dragging = true
 DragLock = false
 TrackpadThreeFingerDrag = false
 
+[bootstrap.macos.launchd.agents.tinycast]
+program = "/bin/sh"
+args = ["-c", 'test -d /Applications/Tinycast.app && { /usr/bin/pgrep -fx /Applications/Tinycast.app/Contents/MacOS/Tinycast >/dev/null || /usr/bin/open -g -a /Applications/Tinycast.app; }']
+run_at_load = true
+
 [tasks.bootstrap]
-description = "Reapply App Store packages after the first mas install"
+description = "Configure Tinycast and reapply App Store packages on macOS"
 run = '''
 if [ "$(uname -s)" = Darwin ]; then
+  mise run tinycast:configure || exit $?
   nvram StartupMute 2>/dev/null | grep -q '%01' || sudo nvram StartupMute=%01
   mise bootstrap packages apply --manager mas
+fi
+'''
+
+[tasks."tinycast:configure"]
+description = "Apply the Tinycast JSON configuration on macOS"
+run = '''
+if [ "$(uname -s)" = Darwin ]; then
+  /usr/bin/swift "$DOTFILES_ROOT/tinycast/configure.swift" "$DOTFILES_ROOT/tinycast"
 fi
 '''
 
