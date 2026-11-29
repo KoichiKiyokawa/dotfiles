@@ -1,0 +1,31 @@
+{
+  "general": {
+    "launcherShortcut": "option+space",
+    "autoSwitchInputSource": "com.apple.keylayout.ABC",
+    "language": "ja"
+  },
+  "commands": {
+    "enabled": true
+  },
+  "windowManagement": {
+    "enabled": true,
+    "gap": 0,
+    "cycle": "off",
+    "shortcuts": {
+      "maximize": "ctrl+option+return",
+      "next-display": "ctrl+option+right",
+      "previous-display": "ctrl+option+left"
+    }
+  },
+  "clipboard": {
+    "enabled": true,
+    "commands": {
+      "clipboard-history": { "shortcut": "ctrl+cmd+v" }
+    }
+  },
+  "emoji": {
+    "commands": {
+      "search-emoji": { "shortcut": "ctrl+cmd+e" }
+    }
+  }
+}

@@ -38,7 +38,7 @@ uv = "latest"
 "brew-cask:docker-desktop" = { os = "macos" }
 "brew-cask:google-japanese-ime" = { os = "macos" }
 "brew-cask:shottr" = { os = "macos" }
-"brew-cask:vorssaint/tap/vorssaint" = { os = "macos" }
+"brew-cask:tinycast" = { os = "macos" }
 "mas:1423210932" = { os = "macos" } # Flow, requires App Store sign-in
 
 [dotfiles]
@@ -52,6 +52,7 @@ uv = "latest"
 "~/.config/rtk/config.toml" = { source = "~/dotfiles/rtk/config.toml" }
 "~/.gitconfig" = { source = "~/dotfiles/.gitconfig" }
 "~/.config/karabiner" = { source = "~/dotfiles/karabiner", variants = [{ os = "macos" }] }
+"~/.config/tinycast/settings.json" = { source = "~/dotfiles/tinycast/settings.json", variants = [{ os = "macos" }] }
 
 [bootstrap.hooks.post-dotfiles]
 run = 'touch "{{ vars.root }}/zsh/local.zsh"'
@@ -77,23 +78,11 @@ DragLock = false
 TrackpadThreeFingerDrag = false
 
 [tasks.bootstrap]
-description = "Reapply App Store packages after [tools] installs mas on the first run; restore Vorssaint settings on every bootstrap"
+description = "Reapply App Store packages after the first mas install"
 run = '''
 if [ "$(uname -s)" = Darwin ]; then
   nvram StartupMute 2>/dev/null | grep -q '%01' || sudo nvram StartupMute=%01
   mise bootstrap packages apply --manager mas
-  osascript -e 'if application id "com.vorssaint.utils" is running then tell application id "com.vorssaint.utils" to quit' || exit $?
-  attempts=0
-  while pgrep -x Vorssaint >/dev/null || [ "$(osascript -e 'application id "com.vorssaint.utils" is running')" = true ]; do
-    if [ "$attempts" -ge 10 ]; then
-      echo "Vorssaint did not quit within 10 seconds" >&2
-      exit 1
-    fi
-    sleep 1
-    attempts=$((attempts + 1))
-  done
-  "/Applications/Vorssaint.app/Contents/MacOS/Vorssaint" --import-settings "$DOTFILES_ROOT/Vorssaint Settings.plist" || exit $?
-  open -a /Applications/Vorssaint.app
 fi
 '''
 
@@ -117,7 +106,3 @@ pnpm dlx skills@1.9.1 add \
   https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills \
   --agent codex --skill '*' --global --yes
 '''
-
-[tasks."vorssaint:export"]
-description = "Export Vorssaint settings to the tracked plist"
-run = '"/Applications/Vorssaint.app/Contents/MacOS/Vorssaint" --export-settings "{{ vars.root }}/Vorssaint Settings.plist"'

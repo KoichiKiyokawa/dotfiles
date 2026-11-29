@@ -67,13 +67,37 @@ commands from the repository root.
 ./bin/mise --version
 ```
 
-### Vorssaint settings
+### Tinycast
 
-[Vorssaint Settings.plist](<Vorssaint Settings.plist>) is a tracked XML settings backup.
-`mise bootstrap` quits Vorssaint on macOS after installing apps, waits for it
-to exit, imports the settings, and launches it after a successful import.
-Bootstrap fails if Vorssaint does not quit within 10 seconds.
-To export the current settings, run `mise run vorssaint:export`.
+On macOS, `mise bootstrap` installs Tinycast and links
+`~/.config/tinycast/settings.json` to [tinycast/settings.json](tinycast/settings.json).
+
+1. If Vorssaint is installed, disable its launch at login and quit it to free
+   the shortcuts.
+1. Open Tinycast and grant Accessibility access for pasting and window actions.
+1. In **Settings → General**, turn on **Launch at login**.
+1. In **Settings → Backup → Settings File**, turn on **Sync settings file**
+   and choose **Import**. Tinycast writes changes made in Settings to the linked
+   file. [Tinycast settings file documentation](https://tinycast.dev/docs/reference/backup/#settings-file)
+1. In **Settings → Commands → Custom Commands**, choose **Import Raycast Scripts**
+   and select `~/dotfiles/tinycast/commands`. Tinycast stores the command in its
+   local library. [Tinycast custom commands documentation](https://tinycast.dev/docs/launcher/commands/#custom-commands)
+
+| Shortcut | Action |
+| --- | --- |
+| ⌥Space | Open Tinycast |
+| ⌃⌘E | Open the emoji picker |
+| ⌃⌘V | Open clipboard history |
+| ⌃⌥Return | Maximize the active window |
+| ⌃⌥← or ⌃⌥→ | Move the active window to the previous or next display |
+
+To prevent sleep, open Tinycast, type `awake`, and select **Keep Awake**.
+Enter `8h` for eight hours or `30m` or `30` for 30 minutes. Leave the field
+blank for eight hours. Enter `status` to check the remaining time or `0` to
+stop the timer.
+
+Tinycast switches to the ABC input source while the launcher is open and restores
+the previous input source when it closes.
 
 ### Battery charge limit
 
