@@ -101,7 +101,7 @@ repeat 10 times
 end repeat
 error "Tinycast did not quit"
 APPLESCRIPT
-  /bin/zsh -f "$DOTFILES_ROOT/tinycast/configure.zsh" || exit $?
+  /bin/zsh -f "$DOTFILES_ROOT/tinycast/apply-custom-commands.zsh" || exit $?
   /usr/bin/open -g -a /Applications/Tinycast.app
 fi
 '''
