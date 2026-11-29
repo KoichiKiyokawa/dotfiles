@@ -55,7 +55,12 @@ uv = "latest"
 "~/.config/tinycast/settings.json" = { source = "~/dotfiles/tinycast/settings.json", variants = [{ os = "macos" }] }
 
 [bootstrap.hooks.post-dotfiles]
-run = 'touch "{{ vars.root }}/zsh/local.zsh"'
+run = '''
+touch "{{ vars.root }}/zsh/local.zsh"
+if [ "$(uname -s)" = Darwin ] && [ -d /Applications/Tinycast.app ]; then
+  /bin/zsh -f "{{ vars.root }}/tinycast/configure.zsh"
+fi
+'''
 
 [bootstrap.files."/etc/pam.d/sudo_local"]
 os = "macos"
@@ -83,20 +88,11 @@ args = ["-c", 'test -d /Applications/Tinycast.app && { /usr/bin/pgrep -fx /Appli
 run_at_load = true
 
 [tasks.bootstrap]
-description = "Configure Tinycast and reapply App Store packages on macOS"
+description = "Reapply App Store packages after the first mas install"
 run = '''
 if [ "$(uname -s)" = Darwin ]; then
-  mise run tinycast:configure || exit $?
   nvram StartupMute 2>/dev/null | grep -q '%01' || sudo nvram StartupMute=%01
   mise bootstrap packages apply --manager mas
-fi
-'''
-
-[tasks."tinycast:configure"]
-description = "Apply the Tinycast JSON configuration on macOS"
-run = '''
-if [ "$(uname -s)" = Darwin ]; then
-  /usr/bin/swift "$DOTFILES_ROOT/tinycast/configure.swift" "$DOTFILES_ROOT/tinycast"
 fi
 '''
 
