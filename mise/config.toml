@@ -91,7 +91,8 @@ run = '''
 if [ "$(uname -s)" = Darwin ]; then
   nvram StartupMute 2>/dev/null | grep -q '%01' || sudo nvram StartupMute=%01
   mise bootstrap packages apply --manager mas || exit $?
-  /bin/zsh -f "$DOTFILES_ROOT/tinycast/configure.zsh"
+  /bin/zsh -f "$DOTFILES_ROOT/tinycast/configure.zsh" || exit $?
+  /usr/bin/open -g -a /Applications/Tinycast.app
 fi
 '''
 
