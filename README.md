@@ -50,7 +50,7 @@ mise bootstrap --dry-run
 mise bootstrap --update --upgrade
 # Only macOS apps managed by brew-cask:
 mise bootstrap packages upgrade --manager brew-cask
-# Configuration links and post-dotfiles hooks, without packages:
+# Only configuration links, without packages or system tasks:
 mise bootstrap --only dotfiles
 ```
 
@@ -81,9 +81,8 @@ Tinycast watches the linked `~/.config/tinycast/settings.json`. To add a custom
 command, append a record with a new UUID to `custom-commands.json`. To edit one,
 keep its UUID. Set `isEnabled` to `false` to disable a command.
 
-Quit Tinycast before running bootstrap when its command definitions have changed.
-Bootstrap adds or updates the listed commands in Tinycast's local preferences
-and keeps commands created in the app.
+Bootstrap quits Tinycast, applies the listed commands, and opens it again. It
+keeps commands created in the app.
 [Tinycast settings file documentation](https://tinycast.dev/docs/reference/backup/#settings-file)
 
 | Shortcut | Action |

@@ -55,12 +55,7 @@ uv = "latest"
 "~/.config/tinycast/settings.json" = { source = "~/dotfiles/tinycast/settings.json", variants = [{ os = "macos" }] }
 
 [bootstrap.hooks.post-dotfiles]
-run = '''
-touch "{{ vars.root }}/zsh/local.zsh"
-if [ "$(uname -s)" = Darwin ] && [ -d /Applications/Tinycast.app ]; then
-  /bin/zsh -f "{{ vars.root }}/tinycast/configure.zsh"
-fi
-'''
+run = 'touch "{{ vars.root }}/zsh/local.zsh"'
 
 [bootstrap.files."/etc/pam.d/sudo_local"]
 os = "macos"
@@ -82,17 +77,21 @@ Dragging = true
 DragLock = false
 TrackpadThreeFingerDrag = false
 
+[bootstrap.macos.defaults."com.abueammar.tinycast"]
+settingsFileEnabled = true
+
 [bootstrap.macos.launchd.agents.tinycast]
 program = "/bin/sh"
 args = ["-c", 'test -d /Applications/Tinycast.app && { /usr/bin/pgrep -fx /Applications/Tinycast.app/Contents/MacOS/Tinycast >/dev/null || /usr/bin/open -g -a /Applications/Tinycast.app; }']
 run_at_load = true
 
 [tasks.bootstrap]
-description = "Reapply App Store packages after the first mas install"
+description = "Configure Tinycast and reapply App Store packages on macOS"
 run = '''
 if [ "$(uname -s)" = Darwin ]; then
   nvram StartupMute 2>/dev/null | grep -q '%01' || sudo nvram StartupMute=%01
-  mise bootstrap packages apply --manager mas
+  mise bootstrap packages apply --manager mas || exit $?
+  /bin/zsh -f "$DOTFILES_ROOT/tinycast/configure.zsh"
 fi
 '''
 
