@@ -41,6 +41,13 @@ uv = "latest"
 "brew-cask:tinycast" = { os = "macos" }
 "mas:1423210932" = { os = "macos" } # Flow, requires App Store sign-in
 
+[bootstrap.packages."macos-app:paseo"]
+version = "0.18.2"
+url = "https://github.com/getpaseo/paseo/releases/download/v{{version}}/Paseo-{{version}}-arm64.dmg"
+sha256 = "85c091fe30f8b60d7f2ce8d4a4daca335c10fbfb2584129ef09d5a63203dd38d"
+artifact = "Paseo.app"
+os = "macos/arm64"
+
 [dotfiles]
 "~/.zshrc" = { source = "~/dotfiles/zsh/.zshrc" }
 "~/.config/sheldon/plugins.toml" = { source = "~/dotfiles/zsh/plugins.toml" }

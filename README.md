@@ -4,7 +4,7 @@ Dotfiles for Apple Silicon macOS and Linux x86_64/arm64, managed with
 [mise bootstrap](https://mise.jdx.dev/bootstrap.html).
 
 - CLI tools and Node.js are declared in `mise/config.toml` under `[tools]`.
-- Git, curl, native dependencies, and macOS apps use mise's built-in Homebrew managers.
+- Git, curl, native dependencies, and macOS apps are declared under `[bootstrap.packages]`.
 - Configuration files link directly to this checkout with mise's `[dotfiles]`.
 - zsh plugins use [sheldon](https://github.com/rossmacarthur/sheldon).
 
