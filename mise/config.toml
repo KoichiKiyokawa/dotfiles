@@ -31,7 +31,7 @@ uv = "latest"
 "brew:curl" = "latest"
 "brew:sheldon" = "latest"
 "brew-cask:google-chrome" = { os = "macos" }
-"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:rex-app" = { os = "macos" }
 "brew-cask:karabiner-elements" = { os = "macos" }
 "brew-cask:keycastr" = { os = "macos" }
 "brew-cask:zed" = { os = "macos" }
@@ -60,6 +60,7 @@ os = "macos/arm64"
 "~/.gitconfig" = { source = "~/dotfiles/.gitconfig" }
 "~/.config/karabiner" = { source = "~/dotfiles/karabiner", variants = [{ os = "macos" }] }
 "~/.config/tinycast/settings.json" = { source = "~/dotfiles/tinycast/settings.json", variants = [{ os = "macos" }] }
+"~/.config/rex/init.lua" = { source = "~/dotfiles/rex/init.lua" }
 
 [bootstrap.hooks.post-dotfiles]
 run = 'touch "{{ vars.root }}/zsh/local.zsh"'
@@ -86,6 +87,13 @@ TrackpadThreeFingerDrag = false
 
 [bootstrap.macos.defaults."com.abueammar.tinycast"]
 settingsFileEnabled = true
+
+# Rex's macOS layout settings are stored in app preferences. Keybindings live in rex/init.lua.
+[bootstrap.macos.defaults."com.superlogical.rex"]
+"Workspace.tabStyle" = "vertical"
+"Workspace.sidebarPosition" = "left"
+"Workspace.toolbarBehavior" = "alwaysShow"
+"Workspace.sidebarCollapsed" = false
 
 [bootstrap.macos.launchd.agents.tinycast]
 program = "/bin/sh"
