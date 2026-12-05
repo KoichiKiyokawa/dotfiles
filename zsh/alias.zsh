@@ -1,4 +1,5 @@
 alias w="cd ~/workspace"
+alias nr="npm run"
 
 # cd
 alias ..="cd .."

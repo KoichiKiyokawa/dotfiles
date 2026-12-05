@@ -4,6 +4,7 @@ idiomatic_version_file_enable_tools = ["node"]
 
 [vars]
 root = "{{ config_source | canonicalize | dirname | dirname }}"
+zsh_plugins = "{{ xdg_data_home }}/zsh/plugins"
 
 [env]
 DOTFILES_ROOT = "{{ vars.root }}"
@@ -23,13 +24,11 @@ peco = "latest"
 pnpm = "latest"
 python = { version = "latest", os = ["macos"] }
 rtk = "latest"
-starship = "latest"
 uv = "latest"
 
 [bootstrap.packages]
 "brew:git" = "latest"
 "brew:curl" = "latest"
-"brew:sheldon" = "latest"
 "brew-cask:google-chrome" = { os = "macos" }
 "brew-cask:rex-app" = { os = "macos" }
 "brew-cask:karabiner-elements" = { os = "macos" }
@@ -48,11 +47,16 @@ sha256 = "85c091fe30f8b60d7f2ce8d4a4daca335c10fbfb2584129ef09d5a63203dd38d"
 artifact = "Paseo.app"
 os = "macos/arm64"
 
+[bootstrap.repos]
+"{{ vars.zsh_plugins }}/zsh-abbr" = { url = "https://github.com/olets/zsh-abbr.git", ref = "716532a44e3d1548dd613da6a7824af23cdd42eb", submodules = true }
+"{{ vars.zsh_plugins }}/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", ref = "0e810e5afa27acbd074398eefbe28d13005dbc15" }
+"{{ vars.zsh_plugins }}/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git", ref = "5eb677bb0fa9a3e60f0eff031dc13926e093df92" }
+"{{ vars.zsh_plugins }}/zsh-z" = { url = "https://github.com/agkozak/zsh-z.git", ref = "afaf2965b41fdc6ca66066e09382726aa0b6aa04" }
+"{{ vars.zsh_plugins }}/ni.zsh" = { url = "https://github.com/azu/ni.zsh.git", ref = "1b33b73335235003e28dca56ba73d24afe2e626a" }
+
 [dotfiles]
 "~/.zshrc" = { source = "~/dotfiles/zsh/.zshrc" }
-"~/.config/sheldon/plugins.toml" = { source = "~/dotfiles/zsh/plugins.toml" }
 "~/.config/zsh-abbr/user-abbreviations" = { source = "~/dotfiles/zsh/abbreviations" }
-"~/.config/starship.toml" = { source = "~/dotfiles/zsh/starship.toml" }
 "~/.config/lazygit/config.yml" = { source = "~/dotfiles/lazygit/config.yml" }
 "~/.config/nvim" = { source = "~/dotfiles/nvim" }
 "~/.config/mise/config.toml" = { source = "~/dotfiles/mise/config.toml" }

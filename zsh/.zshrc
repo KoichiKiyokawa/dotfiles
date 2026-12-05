@@ -24,13 +24,7 @@ eval "$(mise activate zsh)"
 # for cursor (https://scrapbox.io/ygkn/gh_cliをCursor_Agentに実行させると動かない)
 export GH_PAGER=""
 
-eval "$(starship init zsh)"
-eval "$(sheldon source)"
-
-zsh-defer source "${DOTFILES_ROOT:-$HOME/dotfiles}/zsh/alias.zsh"
-zsh-defer source "${DOTFILES_ROOT:-$HOME/dotfiles}/zsh/local.zsh"
-
-zsh-defer zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[-_./]=**' 'l:|=* r:|=*' # fuzzy matching
+source "$DOTFILES_ROOT/zsh/prompt.zsh"
 
 # Ctrl + F to edit the current command line in $EDITOR
 export EDITOR="nvim"
@@ -83,3 +77,5 @@ function peco-select-history() {
 }
 zle -N peco-select-history
 bindkey '^r' peco-select-history
+
+source "$DOTFILES_ROOT/zsh/plugins.zsh"

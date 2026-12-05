@@ -6,7 +6,9 @@ Dotfiles for Apple Silicon macOS and Linux x86_64/arm64, managed with
 - CLI tools and Node.js are declared in `mise/config.toml` under `[tools]`.
 - Git, curl, native dependencies, and macOS apps are declared under `[bootstrap.packages]`.
 - Configuration files link directly to this checkout with mise's `[dotfiles]`.
-- zsh plugins use [sheldon](https://github.com/rossmacarthur/sheldon).
+- mise clones zsh plugins at the commits listed under `[bootstrap.repos]`.
+- zsh loads the plugins and draws the prompt from `zsh/plugins.zsh` and
+  `zsh/prompt.zsh`.
 
 ![terminal](https://github.com/user-attachments/assets/c2c655a1-d454-4831-b886-29e0d3f21630)
 
@@ -43,6 +45,10 @@ On macOS, Flow requires an Apple Account signed into the App Store.
 System configuration changes may require sudo.
 
 ## Updates and previews
+
+On an existing checkout, run `mise bootstrap repos apply` to install the zsh
+plugins, then start a new shell with `exec zsh`. To update a plugin, change its
+`ref` in `mise/config.toml` and run `mise bootstrap repos apply` again.
 
 ```sh
 cd ~/dotfiles
