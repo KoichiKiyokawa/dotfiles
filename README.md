@@ -39,6 +39,10 @@ To make zsh your login shell, run `chsh -s "$(command -v zsh)"` separately.
 Run `mise run codex:setup` to configure Codex and install pstack skills in
 `~/.agents/skills/`. To install pstack alone, run `mise run codex:pstack`.
 
+Run `mise run brew leaves` to list Homebrew formulae installed on request, like
+`brew leaves`. The `list`, `install`, `upgrade`, and `prune` subcommands call the
+matching `mise bootstrap packages` commands.
+
 Put machine-specific shell settings in `zsh/local.zsh`.
 Bootstrap creates this file if missing and preserves its contents.
 On macOS, Flow requires an Apple Account signed into the App Store.

@@ -143,3 +143,29 @@ pnpm dlx skills@1.9.1 add \
   https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills \
   --agent codex --skill '*' --global --yes
 '''
+
+[tasks.brew]
+description = "Homebrew-style shortcuts for packages managed by mise bootstrap"
+quiet = true
+usage = '''
+arg "<subcommand>" help="leaves, list, install, upgrade, or prune" {
+  choices "leaves" "list" "install" "upgrade" "prune"
+}
+arg "[args]..." help="Arguments passed to the underlying mise command" var=#true
+'''
+run = '''
+eval "set -- ${usage_args:-}"
+case $usage_subcommand in
+  # Declared formulae plus formulae installed on request, like `brew leaves`.
+  leaves)
+    {
+      mise bootstrap packages status --json | jq -r '.brew.packages[]? | select(.state == "installed") | .package'
+      mise bootstrap packages import --dry-run "$@" 2>&1 | sed -n 's/.*"brew:\(.*\)" = .*/\1/p'
+    } | sort -u
+    ;;
+  list) mise bootstrap packages status "$@" ;;
+  install) mise bootstrap packages use "$@" ;;
+  upgrade) mise bootstrap packages upgrade "$@" ;;
+  prune) mise bootstrap packages prune "$@" ;;
+esac
+'''
