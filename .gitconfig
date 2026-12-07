@@ -18,6 +18,10 @@
 [pull]
   rebase = false
 
+[alias]
+  # Delete local branches whose upstream branch was deleted
+  prune-gone = "!git fetch -p && b=$(git branch --format '%(refname:short) %(upstream:track)' | awk '$2 == \"[gone]\" {print $1}') && if [ -n \"$b\" ]; then echo \"$b\" | xargs git branch -D; else echo 'No gone branches'; fi"
+
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
