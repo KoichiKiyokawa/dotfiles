@@ -1,4 +1,3 @@
-abbr "ca"="cursor-agent"
 abbr "co"="code ."
 abbr "dc"="docker compose"
 abbr "dpa"="docker ps -a"
