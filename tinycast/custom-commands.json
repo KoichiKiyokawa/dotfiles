@@ -10,5 +10,12 @@
       }
     ],
     "showsOutput": true
+  },
+  {
+    "id": "9D50AA25-2C7F-48F7-AEC4-C6B23ADC29C1",
+    "name": "Generate UUID",
+    "command": "uuid=$(\"$HOME/dotfiles/scripts/uuid.sh\") && [[ -n \"$uuid\" ]] && printf '%s' \"$uuid\" | /usr/bin/pbcopy && printf '%s\\n' 'UUIDをコピーしました'",
+    "requiresConfirmation": false,
+    "showsConfirmation": true
   }
 ]
