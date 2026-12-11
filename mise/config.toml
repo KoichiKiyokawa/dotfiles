@@ -41,13 +41,6 @@ uv = "latest"
 "brew-cask:tablepro" = { os = "macos" }
 "mas:1423210932" = { os = "macos" } # Flow, requires App Store sign-in
 
-[bootstrap.packages."macos-app:paseo"]
-version = "0.18.2"
-url = "https://github.com/getpaseo/paseo/releases/download/v{{version}}/Paseo-{{version}}-arm64.dmg"
-sha256 = "85c091fe30f8b60d7f2ce8d4a4daca335c10fbfb2584129ef09d5a63203dd38d"
-artifact = "Paseo.app"
-os = "macos/arm64"
-
 [bootstrap.repos]
 "{{ vars.zsh_plugins }}/zsh-abbr" = { url = "https://github.com/olets/zsh-abbr.git", ref = "716532a44e3d1548dd613da6a7824af23cdd42eb", submodules = true }
 "{{ vars.zsh_plugins }}/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", ref = "0e810e5afa27acbd074398eefbe28d13005dbc15" }
