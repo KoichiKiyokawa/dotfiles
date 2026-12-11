@@ -38,6 +38,7 @@ uv = "latest"
 "brew-cask:google-japanese-ime" = { os = "macos" }
 "brew-cask:shottr" = { os = "macos" }
 "brew-cask:tinycast" = { os = "macos" }
+"brew-cask:tablepro" = { os = "macos" }
 "mas:1423210932" = { os = "macos" } # Flow, requires App Store sign-in
 
 [bootstrap.packages."macos-app:paseo"]
