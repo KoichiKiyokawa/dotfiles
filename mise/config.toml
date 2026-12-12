@@ -24,6 +24,7 @@ peco = "latest"
 pnpm = "latest"
 python = { version = "latest", os = ["macos"] }
 rtk = "latest"
+usql = "latest"
 uv = "latest"
 
 [bootstrap.packages]
