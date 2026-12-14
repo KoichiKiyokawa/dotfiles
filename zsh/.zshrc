@@ -1,4 +1,5 @@
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+setopt interactivecomments
 export PATH="$HOME/.local/bin:$PATH"
 for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew; do
   if [[ -d "$prefix/bin" ]]; then
