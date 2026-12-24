@@ -80,3 +80,6 @@ zle -N peco-select-history
 bindkey '^r' peco-select-history
 
 source "$DOTFILES_ROOT/zsh/plugins.zsh"
+
+# Treat "?" literally so URLs with query strings need no quoting
+disable -p '?'
