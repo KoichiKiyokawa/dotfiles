@@ -20,6 +20,7 @@ jq = "latest"
 lazygit = "latest"
 mas = { version = "latest", os = ["macos"] }
 neovim = "latest"
+oh-my-pi = "latest"
 peco = "latest"
 pnpm = "latest"
 python = { version = "latest", os = ["macos"] }
@@ -34,7 +35,7 @@ uv = "latest"
 "brew-cask:rex-app" = { os = "macos" }
 "brew-cask:karabiner-elements" = { os = "macos" }
 "brew-cask:keycastr" = { os = "macos" }
-"brew-cask:zed" = { os = "macos" }
+"brew-cask:winc" = { os = "macos" }
 "brew-cask:docker-desktop" = { os = "macos" }
 "brew-cask:google-japanese-ime" = { os = "macos" }
 "brew-cask:shottr" = { os = "macos" }
