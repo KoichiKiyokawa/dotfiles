@@ -113,7 +113,6 @@ the previous input source when it closes.
 
 ### OpenCode
 
-On macOS, `mise bootstrap` installs OpenCode Desktop.
 [opencode.jsonc](opencode/opencode.jsonc) enables Claude on Amazon Bedrock and
 Gemini on Google Vertex AI. Bedrock uses the AWS `default` profile. Vertex needs
 the Vertex AI API enabled in your project, plus this setup on each machine:

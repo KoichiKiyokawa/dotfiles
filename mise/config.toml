@@ -40,7 +40,6 @@ uv = "latest"
 "brew-cask:shottr" = { os = "macos" }
 "brew-cask:tinycast" = { os = "macos" }
 "brew-cask:tablepro" = { os = "macos" }
-"brew-cask:opencode-desktop" = { os = "macos" }
 "mas:1423210932" = { os = "macos" } # Flow, requires App Store sign-in
 
 [bootstrap.repos]
@@ -62,6 +61,7 @@ uv = "latest"
 "~/.config/tinycast/settings.json" = { source = "~/dotfiles/tinycast/settings.json", variants = [{ os = "macos" }] }
 "~/.config/rex/init.lua" = { source = "~/dotfiles/rex/init.lua" }
 "~/.config/opencode/opencode.jsonc" = { source = "~/dotfiles/opencode/opencode.jsonc" }
+"~/.config/opencode/cli.json" = { source = "~/dotfiles/opencode/cli.json" }
 
 [bootstrap.hooks.post-dotfiles]
 run = 'touch "{{ vars.root }}/zsh/local.zsh"'
