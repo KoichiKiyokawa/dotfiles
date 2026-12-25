@@ -20,7 +20,6 @@ jq = "latest"
 lazygit = "latest"
 mas = { version = "latest", os = ["macos"] }
 neovim = "latest"
-oh-my-pi = "latest"
 peco = "latest"
 pnpm = "latest"
 python = { version = "latest", os = ["macos"] }
