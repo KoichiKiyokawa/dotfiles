@@ -111,6 +111,17 @@ stop the timer.
 Tinycast switches to the ABC input source while the launcher is open and restores
 the previous input source when it closes.
 
+### OpenCode
+
+[opencode.jsonc](opencode/opencode.jsonc) enables Claude on Amazon Bedrock and
+Gemini on Google Vertex AI. Bedrock uses the AWS `default` profile. Vertex needs
+the Vertex AI API enabled in your project, plus this setup on each machine:
+
+```sh
+gcloud auth application-default login
+printf %s PROJECT_ID > ~/.config/opencode/vertex-project
+```
+
 ### Battery charge limit
 
 To extend battery lifespan, set the macOS Charge Limit to 80% manually:

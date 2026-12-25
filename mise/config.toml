@@ -60,6 +60,8 @@ uv = "latest"
 "~/.config/karabiner" = { source = "~/dotfiles/karabiner", variants = [{ os = "macos" }] }
 "~/.config/tinycast/settings.json" = { source = "~/dotfiles/tinycast/settings.json", variants = [{ os = "macos" }] }
 "~/.config/rex/init.lua" = { source = "~/dotfiles/rex/init.lua" }
+"~/.config/opencode/opencode.jsonc" = { source = "~/dotfiles/opencode/opencode.jsonc" }
+"~/.config/opencode/cli.json" = { source = "~/dotfiles/opencode/cli.json" }
 
 [bootstrap.hooks.post-dotfiles]
 run = 'touch "{{ vars.root }}/zsh/local.zsh"'

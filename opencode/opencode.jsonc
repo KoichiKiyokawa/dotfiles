@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    // Claude, using the AWS default profile.
+    "amazon-bedrock": {
+      "settings": {
+        "profile": "default",
+        "region": "ap-northeast-1",
+      },
+    },
+    // Gemini 4 Neon, using gcloud Application Default Credentials.
+    // The project ID lives in an untracked, machine-specific file.
+    "google-vertex": {
+      "settings": {
+        "project": "{file:~/.config/opencode/vertex-project}",
+        "location": "global",
+      },
+    },
+  },
+}
